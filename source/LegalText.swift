@@ -28,6 +28,9 @@ public enum LegalDocument: String, CaseIterable, Identifiable, Sendable {
     /// Apple's standard licence for App Store apps, which the terms build on.
     public static let appleLicenseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
+    /// Where people write for help. Also written out in the contact section below.
+    public static let contactEmail = "luckysnap.support@gmail.com"
+
     public var title: String {
         switch self {
         case .privacy: return tr("นโยบายความเป็นส่วนตัว", "Privacy Policy")
@@ -181,7 +184,7 @@ public enum LegalDocument: String, CaseIterable, Identifiable, Sendable {
     private static var contactSection: LegalSection {
         LegalSection(
             tr("ติดต่อเรา", "Contact us"),
-            [tr("มีคำถามเรื่องนี้ ติดต่อผู้พัฒนาได้ที่ luckysnap.support@gmail.com", "For questions about this, contact the developer at luckysnap.support@gmail.com.")]
+            [tr("มีคำถามเรื่องนี้ หรือต้องการความช่วยเหลือ ติดต่อผู้พัฒนาได้ที่ luckysnap.support@gmail.com", "For questions about this, or for help, contact the developer at luckysnap.support@gmail.com.")]
         )
     }
 }
