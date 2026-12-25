@@ -1,0 +1,45 @@
+:root{color-scheme:dark;--bg:#121212;--ink:#efefef;--soft:#ababab;--panel:#212121;--accent:#ffb020;--on-accent:#1a1100}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Sukhumvit Set","Noto Sans Thai",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(18,18,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--panel)}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav.links{display:flex;gap:4px}
+nav.links a{color:var(--soft);text-decoration:none;padding:10px 10px}
+nav.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid #444;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.hero{padding:64px 20px 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero img.icon{width:100%;max-width:260px;border-radius:22%;justify-self:center;box-shadow:0 20px 60px rgba(255,176,32,.18)}
+h1{font-size:44px;line-height:1.2;margin:0 0 16px}
+.lead{font-size:19px;color:var(--soft);margin:0 0 24px}
+.badge{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;padding:12px 22px;border-radius:12px}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+section{padding:40px 0}
+h2{font-size:28px;line-height:1.3;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.price{font-size:32px;font-weight:700;color:var(--accent)}
+.plan ul,.card ul{margin:10px 0 0;padding-inline-start:20px;color:var(--soft)}
+footer{border-top:1px solid var(--panel);padding:28px 0 48px;color:var(--soft);font-size:14px}
+footer a{margin-right:16px}
+/* legal pages */
+article{padding:32px 0}
+article h1{font-size:32px}
+article h2{font-size:19px;margin:32px 0 6px}
+article p{margin:0 0 10px}
+article li{margin-bottom:6px}
+.date{color:var(--soft);font-size:14px}
+.sum{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:14px}
+html[data-lang=th] [lang=en]{display:none}
+html[data-lang=en] [lang=th]{display:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:32px}h1{font-size:34px}.hero img.icon{max-width:160px;order:-1;justify-self:start}nav.links{display:none}}
+.price small{font-size:15px;font-weight:400;color:var(--soft)}
