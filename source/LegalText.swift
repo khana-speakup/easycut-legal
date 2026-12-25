@@ -181,7 +181,7 @@ public enum LegalDocument: String, CaseIterable, Identifiable, Sendable {
     private static var contactSection: LegalSection {
         LegalSection(
             tr("ติดต่อเรา", "Contact us"),
-            [tr("มีคำถามเรื่องนี้ ติดต่อผู้พัฒนาได้ที่ลิงก์ขอความช่วยเหลือ (App Support) ในหน้า EasyCutting บน App Store", "For questions about this, reach the developer through the App Support link on the EasyCutting page in the App Store.")]
+            [tr("มีคำถามเรื่องนี้ ติดต่อผู้พัฒนาได้ที่ luckysnap.support@gmail.com", "For questions about this, contact the developer at luckysnap.support@gmail.com.")]
         )
     }
 }
