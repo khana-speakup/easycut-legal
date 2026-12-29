@@ -41,7 +41,7 @@ wave = "".join(f'<span class="{kind}">' + "".join(f'<i style="height:{h}%"></i>'
 body = f'''<main>
 <div class="hero-band"><div class="wrap hero">
 <div class="hero-copy">
-<h1>{T("ตัดต่อวิดีโอบน iPhone ให้ง่าย เร็ว และเป็นส่วนตัว", "Video editing on iPhone that is simple, fast and private")}</h1>
+<h1>{T("ตัดต่อวิดีโอบน iPhone ให้<em>ง่าย เร็ว และเป็นส่วนตัว</em>", "Video editing on iPhone that is <em>simple, fast and private</em>")}</h1>
 <p class="lead">{T("EasyCutting ทำงานในเครื่องทั้งหมด ไม่มีบัญชี ไม่มีโฆษณา ไม่มีลายน้ำ และไม่ส่งวิดีโอของคุณออกไปไหน", "EasyCutting works entirely on your device. No account, no ads, no watermark, and your videos are never sent anywhere.")}</p>
 <span class="badge">{T("เร็วๆ นี้บน App Store", "Coming soon to the App Store")}</span>
 <p class="note">{T("ยังไม่เปิดให้ดาวน์โหลด", "Not available to download yet.")}</p>

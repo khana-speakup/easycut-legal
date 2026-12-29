@@ -8,6 +8,7 @@ main{overflow-x:clip}
 .phone img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* hero */
+.hero h1 em{font-style:normal;color:var(--accent)}
 .hero{grid-template-columns:1.05fr 1fr;padding-top:48px;padding-bottom:64px}
 .stage{position:relative;height:580px;display:grid;place-items:center;transform-style:preserve-3d}
 .stage .phone{width:252px;z-index:2;transform:translate(var(--px,0),var(--py,0));transition:transform .5s var(--ease)}
@@ -42,18 +43,19 @@ html:not(.js) .motion{display:none}
 /* tools: list on the left drives the phone on the right */
 .tools{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding-inline-end:48px}
 .tool-list{list-style:none;margin:0;padding:0}
-.tool{position:relative;border-bottom:1px solid #333}
-.tool button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--soft);font:inherit;font-size:22px;font-weight:700;padding:14px 0;cursor:pointer;transition:color .3s}
+.tool{position:relative;padding-inline-start:26px;border-inline-start:3px solid #333}
+.tool button{display:block;width:100%;text-align:start;background:none;border:0;color:#8a8a90;font:inherit;font-size:22px;font-weight:700;padding:14px 0;cursor:pointer;transition:color .3s}
 .tool button:hover,.tool.on button{color:var(--ink)}
 .tool-text p{margin:0;padding-bottom:16px;color:var(--soft);min-height:calc(3.3em + 16px)}
 .js .tool-text{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
 .js .tool-text p{overflow:hidden;min-height:0;padding-bottom:0}
 .js .tool.on .tool-text{grid-template-rows:1fr;visibility:visible}
 .js .tool.on .tool-text p{min-height:calc(3.3em + 16px)}
-.tool-time{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.tool-time{position:absolute;inset-inline-start:-3px;top:0;width:3px;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top}
+.js .tools:not(.auto) .tool.on .tool-time{transform:none;transition:transform .45s var(--ease)}
 .tools.auto .tool.on .tool-time{animation:fill var(--step) linear forwards}
 .tools.hold .tool-time{animation-play-state:paused!important}
-@keyframes fill{to{transform:scaleX(1)}}
+@keyframes fill{to{transform:scaleY(1)}}
 .tool-phone img{position:absolute;inset:0;opacity:0;transform:translateX(24%);transition:opacity .4s,transform .6s var(--ease)}
 .tool-phone img.was{transform:translateX(-24%)}
 .tool-phone img.on{opacity:1;transform:none}
