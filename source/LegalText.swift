@@ -23,7 +23,7 @@ public enum LegalDocument: String, CaseIterable, Identifiable, Sendable {
 
     public var id: String { rawValue }
 
-    public static var updated: String { tr("มีผลตั้งแต่ 25 ธันวาคม 2026", "Effective December 25, 2026") }
+    public static var updated: String { tr("มีผลตั้งแต่ 29 ธันวาคม 2026", "Effective December 29, 2026") }
 
     /// Apple's standard licence for App Store apps, which the terms build on.
     public static let appleLicenseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
@@ -75,7 +75,7 @@ public enum LegalDocument: String, CaseIterable, Identifiable, Sendable {
                 [tr("iOS จะถามคุณก่อนเมื่อใช้ฟีเจอร์นั้นครั้งแรก คุณปฏิเสธได้ และส่วนอื่นของแอพยังใช้ได้ตามปกติ", "iOS asks you the first time you use the feature. You can say no, and the rest of the app keeps working.")],
                 points: [
                     tr("ไมโครโฟน: ใช้เฉพาะตอนคุณกดอัดเสียงพากย์", "Microphone: used only while you record a voiceover"),
-                    tr("การรู้จำเสียงพูด: ใช้สร้างคำบรรยายจากเสียงในวิดีโอ ประมวลผลในเครื่องเท่านั้น", "Speech recognition: used to make captions from the sound in your video, processed only on the device"),
+                    tr("การรู้จำเสียงพูด: ใช้สร้างคำบรรยายจากเสียงในวิดีโอ ประมวลผลในเครื่องเท่านั้น ระบบขอสิทธิ์นี้เฉพาะ iOS 25 และเก่ากว่า", "Speech recognition: used to make captions from the sound in your video, processed only on the device. iOS asks for this permission only on iOS 25 and earlier"),
                     tr("เพิ่มรูปภาพลงในคลัง: ใช้บันทึกวิดีโอที่ Export แล้ว สิทธิ์นี้เพิ่มไฟล์ได้อย่างเดียว อ่านคลังรูปของคุณไม่ได้", "Add to Photos: used to save videos you export. This permission can only add files; it can't read your photo library")
                 ]
             ),
@@ -85,7 +85,8 @@ public enum LegalDocument: String, CaseIterable, Identifiable, Sendable {
             ),
             LegalSection(
                 tr("การวิเคราะห์ภาพและเสียง", "Analyzing pictures and sound"),
-                [tr("การตัดอัตโนมัติ คำบรรยาย ลดเสียงรบกวน และเปลี่ยนพื้นหลัง ทำงานในเครื่องทั้งหมด การเปลี่ยนพื้นหลังหาเพียงว่าส่วนไหนของภาพเป็นคน ไม่ระบุว่าเป็นใคร และไม่เก็บข้อมูลใบหน้า", "Auto cut, captions, noise reduction and background change all run on the device. Background change only finds which part of the picture is a person. It doesn't identify anyone and keeps no face data.")]
+                [tr("การตัดอัตโนมัติ คำบรรยาย ลดเสียงรบกวน และเปลี่ยนพื้นหลัง ทำงานในเครื่องทั้งหมด การเปลี่ยนพื้นหลังหาเพียงว่าส่วนไหนของภาพเป็นคน ไม่ระบุว่าเป็นใคร และไม่เก็บข้อมูลใบหน้า", "Auto cut, captions, noise reduction and background change all run on the device. Background change only finds which part of the picture is a person. It doesn't identify anyone and keeps no face data."),
+                 tr("แอพไม่ใช้บริการ AI ของบุคคลที่สาม และไม่ส่งข้อมูลของคุณให้บริการ AI ใด การวิเคราะห์ใช้เครื่องมือที่มาพร้อม iOS ส่วน EditPilot อ่านคำสั่งที่คุณพิมพ์ภายในเครื่อง", "The app uses no third-party AI service and sends none of your data to any AI service. The analysis uses tools built into iOS, and EditPilot reads the commands you type on the device.")]
             ),
             LegalSection(
                 tr("เมื่อไรที่มีการใช้อินเทอร์เน็ต", "When the internet is used"),
