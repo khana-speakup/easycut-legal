@@ -1,0 +1,112 @@
+/* Home page only: the app screens and all motion.
+   Motion stops with the pause button (html.still) and with the system's Reduce Motion setting. */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--step:5s}
+h1,h2{text-wrap:balance}
+main{overflow-x:clip}
+
+.phone{position:relative;aspect-ratio:640/1387;border-radius:13.5%/6.2%;overflow:hidden;background:#000;box-shadow:0 0 0 7px #000,0 0 0 9px #45454b,0 36px 80px rgba(0,0,0,.55)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero{grid-template-columns:1.05fr 1fr;padding-top:48px;padding-bottom:64px}
+.stage{position:relative;height:580px;display:grid;place-items:center;transform-style:preserve-3d}
+.stage .phone{width:252px;z-index:2;transform:translate(var(--px,0),var(--py,0));transition:transform .5s var(--ease)}
+.fly{position:absolute;z-index:1;width:172px;left:calc(50% - 86px);top:calc(50% - 152px);transition:translate .7s var(--ease)}
+.fly>div{border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fly img{display:block;width:100%;height:auto}
+.f1{transform:translate(-152px,-64px) rotate(-9deg);translate:calc(var(--px,0px)*-1.6) calc(var(--py,0px)*-1.6)}
+.f2{transform:translate(152px,58px) rotate(8deg);translate:calc(var(--px,0px)*-2.4) calc(var(--py,0px)*-2.4)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes phone-in{from{opacity:0;transform:translateY(90px) scale(.94)}}
+@keyframes fan{from{opacity:0;transform:none}}
+@keyframes bob{to{transform:translateY(-14px)}}
+.js .hero-copy>*{animation:rise .8s var(--ease) both}
+.js .hero-copy>:nth-child(2){animation-delay:.1s}
+.js .hero-copy>:nth-child(3),.js .hero-copy>:nth-child(4){animation-delay:.2s}
+.js .stage .phone{animation:phone-in 1s var(--ease) .1s backwards}
+.js .fly{animation:fan 1s var(--ease) .75s backwards}
+.js .fly>div{animation:bob 4s ease-in-out 1.8s infinite alternate}
+.js .f2>div{animation-duration:5s}
+
+/* moving strip of tool names */
+.more{overflow:hidden;background:var(--panel);padding:18px 0}
+.more-track{display:flex;width:max-content;animation:strip 38s linear infinite}
+.more ul{display:flex;gap:48px;margin:0;padding:0 48px 0 0;list-style:none;white-space:nowrap;font-size:18px;font-weight:600}
+@keyframes strip{to{transform:translateX(-50%)}}
+.motion{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.motion:hover{color:var(--ink)}
+.motion .when-off,.still .motion .when-on{display:none}
+.still .motion .when-off{display:inline}
+html:not(.js) .motion{display:none}
+
+/* tools: list on the left drives the phone on the right */
+.tools{display:grid;grid-template-columns:1fr 300px;gap:72px;align-items:center;padding-inline-end:48px}
+.tool-list{list-style:none;margin:0;padding:0}
+.tool{position:relative;border-bottom:1px solid #333}
+.tool button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--soft);font:inherit;font-size:22px;font-weight:700;padding:14px 0;cursor:pointer;transition:color .3s}
+.tool button:hover,.tool.on button{color:var(--ink)}
+.tool-text p{margin:0;padding-bottom:16px;color:var(--soft);min-height:calc(3.3em + 16px)}
+.js .tool-text{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}
+.js .tool-text p{overflow:hidden;min-height:0;padding-bottom:0}
+.js .tool.on .tool-text{grid-template-rows:1fr;visibility:visible}
+.js .tool.on .tool-text p{min-height:calc(3.3em + 16px)}
+.tool-time{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.tools.auto .tool.on .tool-time{animation:fill var(--step) linear forwards}
+.tools.hold .tool-time{animation-play-state:paused!important}
+@keyframes fill{to{transform:scaleX(1)}}
+.tool-phone img{position:absolute;inset:0;opacity:0;transform:translateX(24%);transition:opacity .4s,transform .6s var(--ease)}
+.tool-phone img.was{transform:translateX(-24%)}
+.tool-phone img.on{opacity:1;transform:none}
+
+/* automatic editing demos */
+.demos{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px}
+.demo h3{margin:16px 0 4px;font-size:18px}
+.demo p{margin:0;color:var(--soft)}
+.demo-art{height:300px;border-radius:16px;overflow:hidden;background:var(--panel);position:relative}
+.pro{display:inline-block;background:var(--accent);color:var(--on-accent);font-size:12px;line-height:1;padding:4px 7px;border-radius:6px;vertical-align:2px}
+.wave{display:flex;align-items:center;justify-content:center;padding:0 24px}
+.wave span{display:flex;align-items:center;gap:5px;height:55%;flex:0 0 auto;overflow:hidden;padding-inline-end:5px}
+.wave i{width:7px;border-radius:4px;background:var(--accent);flex:none}
+.wave .s{max-width:64px;animation:cut 5s var(--ease) infinite}
+.wave .s i{background:#77777f}
+@keyframes cut{0%,25%{max-width:64px;opacity:1}45%,85%{max-width:0;padding:0;opacity:0}100%{max-width:64px;opacity:1}}
+.mix img,.burns img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mix img{animation:mix 3.6s step-end infinite}
+.mix img:nth-child(2){animation-delay:-2.4s}
+.mix img:nth-child(3){animation-delay:-1.2s}
+@keyframes mix{0%{opacity:1}33.33%{opacity:0}}
+.burns img{animation:burns 9s ease-in-out infinite alternate}
+@keyframes burns{from{transform:scale(1.05)}to{transform:scale(1.5) translate(-6%,-5%)}}
+
+/* sections ease in while scrolling */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .demo:nth-child(2),.js .plan:nth-child(2){transition-delay:.1s}
+.js .demo:nth-child(3),.js .plan:nth-child(3){transition-delay:.2s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.still .fly>div,.still .more-track,.still .demo-art *{animation-play-state:paused!important}
+
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;gap:24px;padding-top:32px;padding-bottom:48px}
+.stage{height:500px}
+.stage .phone{width:212px}
+.fly{width:140px;left:calc(50% - 70px);top:calc(50% - 124px)}
+.f1{transform:translate(-104px,-64px) rotate(-9deg)}
+.f2{transform:translate(104px,58px) rotate(8deg)}
+.tools{grid-template-columns:1fr;gap:36px;padding:0}
+.tool-phone{width:220px;order:-1;justify-self:center}
+.tool button{font-size:19px;padding:11px 0}
+.demos{grid-template-columns:1fr 1fr}
+.demo-wide{grid-column:1/-1}
+.demo-wide .demo-art{height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .rv{opacity:1;transform:none}
+.mix img:not(:first-child){display:none}
+.motion{display:none}
+.more{overflow-x:auto}
+.more ul[aria-hidden]{display:none}
+}
